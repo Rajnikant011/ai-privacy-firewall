@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "AI Privacy Firewall (Local-First)",
+  "version": "1.0.0",
+  "description": "100% offline localhost firewall that inspects digital PDFs for secrets and PII before uploading to web AI apps, with irreversible redaction.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AI Privacy Firewall"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content/shadow_modal.js",
+        "content/interceptor.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
